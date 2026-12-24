@@ -14,11 +14,14 @@ logger = logging.getLogger('jeeves')
 
 
 def execute_app(typer_app: Jeeves):
-    try:
-        return typer_app()
+    if (
+        not typer_app.registered_commands
+        and not typer_app.registered_groups
+        and typer_app.registered_callback is None
+    ):
+        raise NoCommandsFound(directory=Path.cwd())
 
-    except RuntimeError as err:
-        raise NoCommandsFound(directory=Path.cwd()) from err
+    return typer_app()
 
 
 def print_unhandled_exception(err: Exception):  # pragma: no cover
