@@ -22,3 +22,17 @@ def test_execute_non_empty_app(jeeves_files: Path):
 
     with pytest.raises(SystemExit):
         execute_app(app)
+
+
+def _failing_command():
+    raise RuntimeError('real bug in command')
+
+
+def test_command_runtime_error_propagates(monkeypatch):
+    app = Jeeves()
+    app.command()(_failing_command)
+
+    monkeypatch.setattr('sys.argv', ['j'])
+
+    with pytest.raises(RuntimeError, match='real bug in command'):
+        execute_app(app)
