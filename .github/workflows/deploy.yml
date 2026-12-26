@@ -11,7 +11,7 @@ jobs:
     name: Deploy to GitHub pages
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
