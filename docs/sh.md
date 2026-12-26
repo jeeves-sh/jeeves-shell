@@ -23,11 +23,11 @@ hide:
 
 By default, it is bundled as a dependency for `jeeves`, and here is a simple example.
 
-{{ code(page.meta.sample, language='python', title='jeeves.py', annotations=["Equivalent to: `pip freeze | grep flake8-`"]) }}
+{{ code(page.meta.sample, language='python', title='jeeves.py', annotations=["Equivalent to: `pip freeze | grep pytest-`"]) }}
 
 Shall we execute it?
 
-{{ j(page.meta.sample, args=['list-flake8-plugins']) }}
+{{ j(page.meta.sample, args=['list-pytest-plugins']) }}
 
 `sh` allows to call shell commands with conciseness and readability of Pythonic syntax. See [:book: the package docs](http://amoffat.github.io/sh) for more detail.
 

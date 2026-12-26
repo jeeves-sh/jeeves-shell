@@ -1,5 +1,4 @@
 ---
-$id: hidden-functions
 title: def _hidden()
 hidden: examples/hidden.py
 hide:

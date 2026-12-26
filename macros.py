@@ -5,12 +5,10 @@ import shutil
 import tempfile
 import textwrap
 from pathlib import Path
-from typing import Dict, List, Optional
 
 from mkdocs_macros.plugin import MacrosPlugin
-from sh import ErrorReturnCode, bash
+from sh import ErrorReturnCode, bash, python
 from sh import j as jeeves
-from sh import python
 
 STDERR_TEMPLATE = """
 !!! danger "Error"
@@ -37,7 +35,7 @@ PYTHON_TEMPLATE = """
 
 
 JEEVES_TEMPLATE = """
-``` title="↦ <code>{cmd}</code>"
+``` title="↦ {cmd}"
 {stdout}
 ```
 
@@ -46,7 +44,7 @@ JEEVES_TEMPLATE = """
 
 
 TERMINAL_TEMPLATE = """
-``` title="↦ <code>{title}</code>"
+``` title="↦ {title}"
 {output}
 ```
 """
@@ -60,7 +58,7 @@ CODE_TEMPLATE = """
 """
 
 
-def format_annotations(annotations: List[str]) -> str:
+def format_annotations(annotations: list[str]) -> str:
     """Format annotations for mkdocs-material to accept them."""
     enumerated_annotations = enumerate(annotations, start=1)
 
@@ -71,13 +69,13 @@ def format_annotations(annotations: List[str]) -> str:
 
 
 
-def code(
+def code(  # noqa: WPS211
     path: str,
     docs_dir: Path,
-    language: Optional[str] = None,
-    title: Optional[str] = None,
-    annotations: Optional[List[str]] = None,
-    indent: Optional[int] = None,
+    language: str | None = None,
+    title: str | None = None,
+    annotations: list[str] | None = None,
+    indent: int | None = None,
 ):
     code_content = (docs_dir / path).read_text()
 
@@ -97,11 +95,11 @@ def code(
     return response
 
 
-def run_python_script(
+def run_python_script(  # noqa: WPS210
     path: str,
     docs_dir: Path,
-    annotations: Optional[List[str]] = None,
-    args: Optional[List[str]] = None,
+    annotations: list[str] | None = None,
+    args: list[str] | None = None,
 ):
     if annotations is None:
         annotations = []
@@ -129,19 +127,19 @@ def run_python_script(
     )
 
 
-def formatted_stderr(stderr: Optional[str]) -> str:
+def formatted_stderr(stderr: str | None) -> str:
     if not stderr:
         return ''
 
     return STDERR_TEMPLATE.format(stderr=stderr)
 
 
-def j(
-    path: Optional[str],
+def j(  # noqa: WPS111, WPS210
+    path: str | None,
     docs_dir: Path,
-    annotations: Optional[List[str]] = None,
-    args: Optional[List[str]] = None,
-    environment: Optional[Dict[str, str]] = None,
+    annotations: list[str] | None = None,
+    args: list[str] | None = None,
+    environment: dict[str, str] | None = None,
 ):
     environment = environment or {}
 
@@ -206,9 +204,9 @@ def j(
 
 def terminal(
     command: str,
-    title: Optional[str] = None,
-    environment: Optional[Dict[str, str]] = None,
-    cwd: Optional[str] = None,
+    title: str | None = None,
+    environment: dict[str, str] | None = None,
+    cwd: str | None = None,
 ):
     execute = bash['-c'].with_env(
         **(environment or {}),

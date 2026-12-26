@@ -1,5 +1,4 @@
 ---
-$id: jeeves-package
 title: Jeeves package
 hide:
   - toc
@@ -13,7 +12,7 @@ lint: advanced/examples/package/lint.py
 
 # :package: `jeeves` package instead of :simple-python: `jeeves.py` file
 
-Instead of {{ render('jeeves.py') }} file, a Python package named `jeeves` can also be used.
+Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` can also be used.
 
 * That helps to structure code better if you have multiple commands,
 * You no longer need to make sub-commands hidden.
