@@ -9,3 +9,4 @@ When making changes:
 
 - Prefer multiple small commits over one large commit.
 - Keep commits ordered so history stays bisectable (e.g. config/tooling changes before regenerated lockfiles).
+- Run `poetry run j lint` and `poetry run j test` before opening a pull request.
