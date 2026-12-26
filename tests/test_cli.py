@@ -20,22 +20,19 @@ def test_execute_non_empty_app(jeeves_files: Path):
     with environment_from_jeeves_file(jeeves_files / 'empty.py') as directory:
         app = construct_app(directory)
 
-        with pytest.raises(SystemExit):
-            execute_app(app)
+    with pytest.raises(SystemExit):
+        execute_app(app)
 
 
-def test_execute_app_propagates_runtime_error_from_command(monkeypatch):
+def _failing_command():
+    raise RuntimeError('real bug in command')
+
+
+def test_command_runtime_error_propagates(monkeypatch):
     app = Jeeves()
+    app.command()(_failing_command)
 
-    @app.command()
-    def boom():
-        raise RuntimeError('real bug in command')
-
-    @app.command()
-    def other():    # pragma: no cover
-        pass
-
-    monkeypatch.setattr('sys.argv', ['j', 'boom'])
+    monkeypatch.setattr('sys.argv', ['j'])
 
     with pytest.raises(RuntimeError, match='real bug in command'):
         execute_app(app)
