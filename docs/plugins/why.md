@@ -31,6 +31,4 @@ This is a custom plugin created to manage my own open source projects.
 poetry add --group dev jeeves-yeti-pyproject
 ```
 
-## Top level documentation
-
-{{ j(None) }}
+See [its documentation](https://github.com/anatoly-scherbakov/jeeves-yeti-pyproject#commands) for the list of commands.
