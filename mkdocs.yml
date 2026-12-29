@@ -11,7 +11,6 @@ markdown_extensions:
   - md_in_html
   - admonition
   - codehilite
-  - attr_list
   - pymdownx.inlinehilite
   - pymdownx.superfences
   - pymdownx.emoji:
