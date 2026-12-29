@@ -1,46 +1,60 @@
 ---
 title: Your new jeeves-super-plugin
-hello: examples/hello.py
+plugin: examples/plugin.py
 ---
 
 # :fontawesome-solid-plug-circle-plus: Your new `jeeves-super-plugin`
 
- * Create a Python 3.11+ virtual env for your new plugin project (recommended: Python 3.14)
-* `pip install -U pip poetry`
-* `poetry init`
-* `poetry add jeeves-shell --extras=all`
-* Write into `pyproject.toml`:
+You need [uv](https://docs.astral.sh/uv/) & Python 3.11 or later.
 
-```toml
-[tool.poetry.plugins.jeeves]
+## Create a package
+
+```shell
+uv init --lib jeeves-super-plugin
+cd jeeves-super-plugin
+uv add 'jeeves-shell[all]'
+```
+
+Run the commands below in this directory too.
+
+## Write the commands
+
+Replace the contents of this file with a [Typer](../typer.md) app:
+
+{{ code(page.meta.plugin, language='python', title='src/jeeves_super_plugin/__init__.py') }}
+
+## Register the plugin
+
+Add an entry point, so that Jeeves can find the app:
+
+```toml title="pyproject.toml"
+[project.entry-points.jeeves]
 super-plugin = "jeeves_super_plugin:app"
 ```
 
-* Create your Typer instance:
+## Run it
 
-```python title="jeeves_super_plugin/__init__.py"
-import typer
-
-app = typer.Typer(no_args_is_help=True)
-
-@app.command()
-def hi(name: str):
-    """Greet the user."""
-
-@app.command()
-def bye():
-    """Bid farewell."""
+```shell
+uv run j super-plugin
 ```
-
-* `poetry install`
-* `j super-plugin`
 
 You should see `hi` and `bye` as available commands.
 
+## Use it in another project
+
+In the directory of a project next to `jeeves-super-plugin`:
+
+```shell
+uv add --dev --editable ../jeeves-super-plugin
+uv run j super-plugin hi John
+```
+
+With `--editable`, that project uses your changes to the plugin immediately.
+
 ## Special plugin name: `__root__`
 
-```toml
-[tool.poetry.plugins.jeeves]
+```toml title="pyproject.toml"
+[project.entry-points.jeeves]
 __root__ = "jeeves_super_plugin:app"
 ```
 
