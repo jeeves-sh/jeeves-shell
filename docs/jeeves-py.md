@@ -18,18 +18,18 @@ While [:simple-gnu: GNU Make](https://www.gnu.org/software/make/) goals are spec
 
 Every Python function in `jeeves.py` is converted into a command, unless its name starts with [an underscore](_hidden.md) or an uppercase letter. Functions that you import into `jeeves.py` become commands too. Use a [`jeeves` package](advanced/jeeves-package.md) to keep them out.
 
-* Docstrings are used as command documentation,
-* Command arguments are configured by arguments of respective functions (and their type hints!)
+* The docstring of a function documents its command,
+* The arguments of a function, with their type hints, define the arguments of its command.
 
-Let's look at a simple Hello World script.
+Here is a simple example.
 
 {{ code(page.meta.hello, language='python', title='jeeves.py') }}
 
-Check out how automated documentation works:
+Jeeves generates the documentation:
 
 {{ j(page.meta.hello, environment={'JEEVES_DISABLE_PLUGINS': 'true'}) }}
 
-Or, for the given command:
+Or, for one command:
 
 {{ j(page.meta.hello, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['hi', '--help']) }}
 
