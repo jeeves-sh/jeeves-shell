@@ -16,7 +16,9 @@ title: Why plugins?
 
 ## What is a plugin?
 
-`jeeves` plugin is an installable Python package which declares `jeeves` commands. You do not need to copy `jeeves.py` from one project to another; you can define a plugin with reusable commands, and install that plugin as dev dependency. 
+`jeeves` plugin is an installable Python package which declares `jeeves` commands. You do not need to copy `jeeves.py` from one project to another; you can define a plugin with reusable commands, and install that plugin as a dev dependency.
+
+To write your own, see [Your new `jeeves-super-plugin`](how-to.md).
 
 ## Plugin example: `jeeves-yeti-pyproject`
 
