@@ -6,7 +6,7 @@ build-backend = "uv_build"
 [project]
 name = "jeeves-shell"
 description = "Pythonic command runner"
-version = "2.4.0"
+version = "2.4.1"
 license = "MIT"
 license-files = ["LICENSE"]
 readme = "README.md"
