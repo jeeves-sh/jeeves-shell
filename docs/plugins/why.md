@@ -1,5 +1,7 @@
 ---
 title: Why plugins?
+hide:
+  - toc
 ---
 
 # :fontawesome-solid-plug: Why plugins?

@@ -1,5 +1,7 @@
 ---
 title: Options
+hide:
+  - toc
 ---
 
 # :material-apple-keyboard-option: Options

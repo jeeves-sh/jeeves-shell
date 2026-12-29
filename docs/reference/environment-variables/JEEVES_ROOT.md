@@ -1,5 +1,7 @@
 ---
 title: JEEVES_ROOT
+hide:
+  - toc
 ---
 
 !!! info "Available since: 2.1.10"

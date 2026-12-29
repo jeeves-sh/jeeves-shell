@@ -1,5 +1,8 @@
 ---
 title: Environment variables
+icon: material/application-variable
+hide:
+  - toc
 ---
 
 # :material-application-variable: Environment variables
