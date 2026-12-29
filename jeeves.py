@@ -8,25 +8,6 @@ PACKAGE = 'jeeves_shell'
 
 LINTED_PATHS = (PACKAGE, 'jeeves.py', 'macros.py', 'tests')
 
-MYPY_FLAGS = (
-    '--disallow-redefinition',
-    '--check-untyped-defs',
-    '--disallow-any-explicit',
-    '--disallow-any-generics',
-    '--disallow-untyped-calls',
-    '--ignore-missing-imports',
-    '--implicit-reexport',
-    '--local-partial-types',
-    '--strict-optional',
-    '--strict-equality',
-    '--no-implicit-optional',
-    '--warn-no-return',
-    '--warn-unused-ignores',
-    '--warn-redundant-casts',
-    '--warn-unused-configs',
-    '--warn-unreachable',
-)
-
 PYTEST_FLAGS = (
     '--strict-markers',
     '--strict-config',
@@ -48,7 +29,7 @@ def lint():
     """Lint project code, check types, dependencies and the lock file."""
     sh.ruff.check(*LINTED_PATHS, _fg=True)
     sh.flake8(*LINTED_PATHS, _fg=True)
-    sh.mypy(PACKAGE, *MYPY_FLAGS, _fg=True)
+    sh.ty.check(*LINTED_PATHS, _fg=True)
     sh.uv.lock('--check', _fg=True)
     sh.uv.pip.check(_fg=True)
 

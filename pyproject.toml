@@ -46,8 +46,8 @@ dev = [
   "sh>=2.0.4",
 
   # Lint
-  "mypy>=1.19",
   "ruff>=0.14",
+  "ty>=1.5",
   "wemake-python-styleguide>=1.1",
 
   # Test
@@ -65,6 +65,17 @@ dev = [
 
 [tool.uv.build-backend]
 module-root = ""
+
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.rules]
+missing-type-argument = "error"
+redundant-condition-strict = "error"
+
+[tool.ty.terminal]
+error-on-warning = true
 
 
 [tool.flakeheaven.exceptions."jeeves_shell/jeeves.py"]
