@@ -215,8 +215,6 @@ roadmap:roadmap:
     bug: true
   - title: coverage is failing
     bug: true
-  - title: _archive directory is just chilling there
-    bug: true
 
   - title: Source environment variables from Typer
   - title: Document custom environment variables
