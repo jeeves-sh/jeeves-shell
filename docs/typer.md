@@ -18,12 +18,12 @@ Every function in `jeeves.py` is converted into a Typer [command](https://typer.
 
 {{ code(page.meta.plain_typer, language='python', title='hi.py') }}
 
-* That's one way how Jeeves reduces the boilerplate;
-* The other way is to expose all those commands via the `j` shortcut.
+* That is one way Jeeves reduces boilerplate;
+* Another way is the `j` shortcut, which exposes all those commands.
 
 Nonetheless, you still **can** use most Typer features, such as:
 
-* define `typer.Argument`'s and `typer.Option`'s for your commands,
+* define `typer.Argument` & `typer.Option` for your commands,
 * validate user input using type hints,
 * and much more.
 

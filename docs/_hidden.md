@@ -7,9 +7,9 @@ hide:
 
 # :material-eye-off: `def _hidden()` functions
 
-If function name starts from an underscore, it will _not_ be converted to a command.
+If the name of a function starts with an underscore, the function does _not_ become a command.
 
-That is useful for helper reusable functions.
+That is useful for helper functions.
 
 {{ code(page.meta.hidden, language='python', title='jeeves.py') }}
 

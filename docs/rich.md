@@ -12,7 +12,7 @@ hide:
 [:fontawesome-brands-github: `textualize/rich`](https://github.com/textualize/rich) is a modern library for formatting shell output that we recommend using with `jeeves`.
 
 !!! success "Installation"
-    It will be installed as a dependency of `jeeves-shell`.
+    `rich` is a dependency of `jeeves-shell`, so you already have it.
 
 ![Rich Logo](https://github.com/textualize/rich/raw/main/imgs/logo.svg)
 

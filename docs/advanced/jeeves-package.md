@@ -12,10 +12,10 @@ lint: advanced/examples/package/lint.py
 
 # :material-package-variant: `jeeves` package instead of :simple-python: `jeeves.py` file
 
-Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` can also be used.
+You can use a Python package named `jeeves` instead of a [`jeeves.py`](../jeeves-py.md) file.
 
-* That helps to structure code better if you have multiple commands,
-* You no longer need to make sub-commands hidden.
+* It structures the code better if you have many commands,
+* You no longer need to [hide](../_hidden.md) the functions of [subcommands](sub-commands.md).
 
 === "`jeeves/__init__.py`"
 
@@ -29,7 +29,7 @@ Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` 
 
     {{ code(page.meta.lint, language='python', indent=4, title="jeeves/lint.py") }}
 
-## Top level documentation
+## Top-level documentation
 
 {{ j(page.meta.package, environment={'JEEVES_DISABLE_PLUGINS': 'true'}) }}
 
@@ -37,7 +37,7 @@ Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` 
 
 {{ j(page.meta.package, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['lint']) }}
 
-## Sub command documentation
+## Subcommand documentation
 
 {{ j(page.meta.package, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['lint', 'flake8', '--help']) }}
 
