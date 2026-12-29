@@ -8,7 +8,6 @@ from pathlib import Path
 
 from mkdocs_macros.plugin import MacrosPlugin
 from sh import j as jeeves
-from sh import python
 
 USAGE_ERROR = 2
 MAXIMUM_EXIT_CODE = 255
@@ -18,22 +17,6 @@ STDERR_TEMPLATE = """
     ```
 {stderr}
     ```
-"""
-
-
-PYTHON_TEMPLATE = """
-```python title="{path}"
-{code}
-```
-
-{annotations}
-
-⇒
-```python title="{cmd} {path}"
-{stdout}
-```
-
-{stderr}
 """
 
 
@@ -92,38 +75,6 @@ def code(  # noqa: WPS211
     return response
 
 
-def run_python_script(  # noqa: WPS210
-    path: str,
-    docs_dir: Path,
-    annotations: list[str] | None = None,
-    args: list[str] | None = None,
-) -> str:
-    if annotations is None:
-        annotations = []
-
-    if args is None:
-        args = []
-
-    code_path = docs_dir / path
-    code = code_path.read_text()
-
-    _, stdout, stderr = python.run(*args, code_path, retcode=None)
-
-    cmd = 'python'
-    if args:
-        formatted_args = ' '.join(args)
-        cmd = f'{cmd} {formatted_args}'
-
-    return PYTHON_TEMPLATE.format(
-        path=path,
-        code=code,
-        stdout=stdout,
-        stderr=stderr,
-        annotations=format_annotations(annotations),
-        cmd=cmd,
-    )
-
-
 def formatted_stderr(stderr: str | None) -> str:
     if not stderr:
         return ''
@@ -166,10 +117,9 @@ def _run_jeeves(
     return stdout, stderr if expected_error else ''
 
 
-def j(  # noqa: WPS111, WPS210, WPS211
+def j(  # noqa: WPS111, WPS210
     path: str | None,
     docs_dir: Path,
-    annotations: list[str] | None = None,
     args: list[str] | None = None,
     environment: dict[str, str] | None = None,
     expected_error: str | None = None,
@@ -186,9 +136,6 @@ def j(  # noqa: WPS111, WPS210, WPS211
         **environment,
         'TERM': 'dumb',
     }
-
-    if annotations is None:
-        annotations = []
 
     if args is None:
         args = []
@@ -221,25 +168,14 @@ def j(  # noqa: WPS111, WPS210, WPS211
         cmd = f'{cmd} {formatted_args}'
 
     return JEEVES_TEMPLATE.format(
-        path=path,
-        code=code,
         stdout=stdout,
         stderr=formatted_stderr(stderr),
-        annotations=format_annotations(annotations),
         cmd=cmd,
     )
 
 
 def define_env(env: MacrosPlugin) -> None:
     """Hook function."""
-    env.macro(
-        functools.partial(
-            run_python_script,
-            docs_dir=Path(env.conf['docs_dir']),
-        ),
-        name='run_python_script',
-    )
-
     env.macro(
         functools.partial(
             j,
