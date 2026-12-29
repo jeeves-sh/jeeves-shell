@@ -6,6 +6,8 @@ import typer
 
 PACKAGE = 'jeeves_shell'
 
+LINTED_PATHS = (PACKAGE, 'jeeves.py', 'macros.py', 'tests')
+
 MYPY_FLAGS = (
     '--disallow-redefinition',
     '--check-untyped-defs',
@@ -42,24 +44,10 @@ COVERAGE_FLAGS = (
 )
 
 
-def _changed_python_files() -> list[str]:
-    """Python files that differ from origin/master and still exist."""
-    return sh.git.diff(
-        'origin/master',
-        '--name-only',
-        '--diff-filter=d',
-        '--',
-        '*.py',
-        _tty_out=False,
-    ).split()
-
-
 def lint():
-    """Lint changed files, check types, dependencies and the lock file."""
-    if changed_files := _changed_python_files():
-        sh.ruff.check(*changed_files, _fg=True)
-        sh.flake8(*changed_files, _fg=True)
-
+    """Lint project code, check types, dependencies and the lock file."""
+    sh.ruff.check(*LINTED_PATHS, _fg=True)
+    sh.flake8(*LINTED_PATHS, _fg=True)
     sh.mypy(PACKAGE, *MYPY_FLAGS, _fg=True)
     sh.uv.lock('--check', _fg=True)
     sh.uv.pip.check(_fg=True)
