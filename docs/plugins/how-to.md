@@ -53,6 +53,8 @@ With `--editable`, that project uses your changes to the plugin immediately.
 
 ## Special plugin name: `__root__`
 
+Use `__root__` instead of `super-plugin` as the entry point name:
+
 ```toml title="pyproject.toml"
 [project.entry-points.jeeves]
 __root__ = "jeeves_super_plugin:app"
@@ -64,3 +66,5 @@ This will mean that your plugin _replaces_ the default root Jeeves app, and your
 * `j bye` instead of `j super-plugin bye`.
 
 This is useful for plugins like `jeeves-yeti-pyproject`, to make the commands you very often use, like `lint`, faster to type.
+
+A project can have only one `__root__` plugin, and its app must not have a [callback](https://typer.tiangolo.com/tutorial/commands/callback/).

@@ -26,4 +26,4 @@ hide:
 
 {{ j(page.meta.hello_rich, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['hi', 'John']) }}
 
-(Well, this output does not actually convey the effect because `rich` outputs shell markup that's ignored when converting to HTML… Just trust me — it <span style="color: red">will be red</span> in the terminal, I assure you!)
+In a terminal, `John` is <span style="color: red">red</span>.
