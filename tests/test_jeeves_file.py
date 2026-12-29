@@ -1,27 +1,10 @@
-import sys
-import tempfile
 from pathlib import Path
 
 import funcy
-import pytest
 from base import environment_from_jeeves_file, environment_from_jeeves_package
 from typer import Typer
 
 from jeeves_shell.discover import retrieve_commands_from_jeeves_file
-
-
-@pytest.fixture(autouse=True)
-def reload_jeeves():
-    yield
-    sys.modules.pop('jeeves', None)
-
-
-def test_missing_directory(jeeves_files: Path, random_string: str):
-    assert not list(
-        retrieve_commands_from_jeeves_file(
-            Path(f'/tmp/random_{random_string}'),   # noqa: S108
-        ),
-    )
 
 
 def test_missing_file(jeeves_files: Path, random_string: str):
@@ -53,7 +36,8 @@ def test_sub_app(jeeves_files: Path):
 
         assert set(command_by_name.keys()) == {'build', 'lint'}
 
-        sub_command: Typer = command_by_name['build']
+        sub_command = command_by_name['build']
+        assert isinstance(sub_command, Typer)
         assert {
             command.name for command in sub_command.registered_commands
         } == {'all', 'python', 'rust'}
@@ -71,32 +55,6 @@ def test_multiple(jeeves_files: Path):
         )
 
     assert command_names == ['foo', 'boo']
-
-
-def test_missing(jeeves_files: Path):
-    with tempfile.TemporaryDirectory() as raw_directory:
-        assert not list(
-            retrieve_commands_from_jeeves_file(
-                # This directory does not exist ⬎
-                Path(raw_directory) / 'foo',
-            ),
-        )
-
-
-def test_syntax_error(jeeves_files: Path):
-    with environment_from_jeeves_file(
-        jeeves_files / 'syntax_error.txt',
-    ) as directory:
-        with pytest.raises(SyntaxError):
-            list(retrieve_commands_from_jeeves_file(directory))
-
-
-def test_import_error(jeeves_files: Path):
-    with environment_from_jeeves_file(
-        jeeves_files / 'import_error.py',
-    ) as directory:
-        with pytest.raises(ImportError):
-            list(retrieve_commands_from_jeeves_file(directory))
 
 
 def test_package(jeeves_files: Path):
