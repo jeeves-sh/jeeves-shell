@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from rich.text import Text
 
 from jeeves_shell.cli import app
 
@@ -61,7 +62,10 @@ def test_help(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     assert not _run(command_line, monkeypatch)
-    assert '--log-level' in capsys.readouterr().out
+
+    # Typer colors its output on GitHub Actions.
+    help_text = Text.from_ansi(capsys.readouterr().out).plain
+    assert '--log-level' in help_text
 
 
 def test_completion(
