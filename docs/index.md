@@ -39,7 +39,7 @@ Run `j` in the active project environment, or write `uv run j`.
 # Features
 
 !!! info inline end ""
-    ![](assets/cover-original.png)
+    ![A robot butler, the Jeeves mascot](assets/cover-original.png)
 
 <div class="grid cards" markdown>
 
