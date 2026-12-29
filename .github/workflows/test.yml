@@ -31,7 +31,7 @@ jobs:
       run: uv run j test
 
     - name: Build documentation
-      run: uv run mkdocs build
+      run: uv run mkdocs build --strict
 
     # Upload coverage to codecov: https://codecov.io/
     - name: Upload coverage to Codecov

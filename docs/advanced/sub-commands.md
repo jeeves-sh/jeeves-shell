@@ -7,7 +7,7 @@ hide:
 
 # :material-submarine: Sub-commands
 
-If `j` exports too many commands, it might make sense to group them into subcommands. This is done by defining [Typer](../typer/) applications in [jeeves.py](../jeeves-py).
+If `j` exports too many commands, it might make sense to group them into subcommands. This is done by defining [Typer](../typer.md) applications in [jeeves.py](../jeeves-py.md).
 
 {{ code(page.meta.subcommands, language='python', title='jeeves.py') }}
 

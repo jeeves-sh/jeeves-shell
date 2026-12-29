@@ -4,7 +4,7 @@ title: JEEVES_ROOT
 
 !!! info "Available since: 2.1.10"
 
-Environment variable to define directory containing [jeeves.py](../jeeves-py) or [jeeves package](../jeeves-package).
+Environment variable to define directory containing [jeeves.py](../../jeeves-py.md) or [jeeves package](../../advanced/jeeves-package.md).
 
 ```shell title="ls /home/someone/somewhere"
 jeeves.py
