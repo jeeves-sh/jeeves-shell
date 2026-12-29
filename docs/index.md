@@ -41,11 +41,11 @@ hide:
 
 <div class="grid cards" markdown>
 
--   :fontawesome-solid-terminal:{ .lg .middle } __Build custom shell commands__
+-   :fontawesome-solid-terminal:{ .lg .middle } __Custom shell commands__
 
     ---
 
-    …to build, compile, lint, format, test, deploy, and :rocket: otherwise propel your project.
+    Build, lint, test, and deploy your project with commands you define in Python.
 
 -   :material-tools:{ .lg .middle } __`make` → `j`__
 
