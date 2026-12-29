@@ -217,3 +217,7 @@ fabric.properties
 .flakeheaven_cache/
 
 .python-version
+
+# `vale sync` downloads styles here; the vocabulary is ours.
+/styles/*
+!/styles/config/
