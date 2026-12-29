@@ -8,6 +8,9 @@ PACKAGE = 'jeeves_shell'
 
 LINTED_PATHS = (PACKAGE, 'jeeves.py', 'macros.py', 'tests')
 
+# Keep in sync with the Vale job in `.github/workflows/test.yml`.
+DOCUMENTATION_PATHS = ('README.md', 'docs')
+
 PYTEST_FLAGS = (
     '--strict-markers',
     '--strict-config',
@@ -32,6 +35,12 @@ def lint() -> None:
     sh.ty.check(*LINTED_PATHS, _fg=True)
     sh.uv.lock('--check', _fg=True)
     sh.uv.pip.check(_fg=True)
+
+
+def lint_documentation() -> None:
+    """Check spelling and style of the documentation with Vale."""
+    sh.vale('--no-global', 'sync', _fg=True)
+    sh.vale('--no-global', *DOCUMENTATION_PATHS, _fg=True)
 
 
 def test(
