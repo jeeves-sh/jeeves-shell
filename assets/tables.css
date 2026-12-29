@@ -1,0 +1,4 @@
+/* The first column holds names. Do not break them in the middle. */
+.md-typeset td:first-child {
+  white-space: nowrap;
+}
