@@ -11,3 +11,4 @@ When making changes:
 - Keep commits ordered so history stays bisectable (e.g. config/tooling changes before regenerated lockfiles).
 - Manage dependencies with `uv`; `uv sync` creates `.venv`.
 - Run `uv run j lint` and `uv run j test` before opening a pull request.
+- After changing `README.md` or `docs/`, run `uv run j lint-documentation` (requires [Vale](https://vale.sh)) and fix the errors. Add correct words that Vale does not know to `styles/config/vocabularies/Jeeves/accept.txt`.
