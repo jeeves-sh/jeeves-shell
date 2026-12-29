@@ -1,3 +1,4 @@
+import sys
 import tempfile
 from pathlib import Path
 
@@ -23,6 +24,17 @@ def test_missing(jeeves_files: Path) -> None:
                 Path(raw_directory) / 'foo',
             ),
         )
+
+
+def test_missing_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # The import path includes this repository, which has its own `jeeves.py`.
+    repository = Path(__file__).parent.parent
+    monkeypatch.setattr(
+        'sys.path',
+        [entry for entry in sys.path if Path(entry).resolve() != repository],
+    )
+
+    assert not list(retrieve_commands_from_jeeves_file(tmp_path))
 
 
 def test_syntax_error(jeeves_files: Path) -> None:
