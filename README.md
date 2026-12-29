@@ -7,7 +7,7 @@
 
 ![A robot butler, the Jeeves mascot](https://raw.githubusercontent.com/jeeves-sh/jeeves-shell/master/docs/assets/cover.png)
 
-A Pythonic replacement for GNU Make, with reusability and modularity added as a bonus.
+A Pythonic command runner, with reusability and modularity added as a bonus.
 
 Jeeves transforms your shell experience by enabling you to create custom Python-based shell commands to manage and automate your development workflows.
 
