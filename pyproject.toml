@@ -75,7 +75,13 @@ extend-select = [
   "ANN003",
   "ANN201",
   "ANN202",
+
+  # Banned modules, listed below.
+  "TID251",
 ]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"yaml" = { msg = "Use ruamel.yaml: PyYAML reads YAML 1.1." }
 
 
 [tool.ty.environment]
