@@ -59,7 +59,7 @@ hide:
 
     Write your workflows @ Python programming language.
 
-    [:octicons-arrow-right-24: `jeeves.py`](jeeves-py)
+    [:octicons-arrow-right-24: `jeeves.py`](jeeves-py.md)
 
 -   :material-typewriter:{ .lg .middle } __Based on Typer__
 
@@ -67,7 +67,7 @@ hide:
 
     Brings documentation, arguments, options, validation & more.
 
-    [:octicons-arrow-right-24: Typer](typer)
+    [:octicons-arrow-right-24: Typer](typer.md)
 
 -   :material-battery:{ .lg .middle } __Batteries__
 
@@ -75,7 +75,7 @@ hide:
 
     Execute shell commands & format output.
 
-    [:octicons-arrow-right-24: `sh`](sh) & [`rich`](rich) 
+    [:octicons-arrow-right-24: `sh`](sh.md) & [`rich`](rich.md) 
 
 -   :fontawesome-solid-plug:{ .lg .middle } __Plugins__
 
@@ -83,12 +83,12 @@ hide:
 
     Share your setup among projects.
 
-    [:octicons-arrow-right-24: Plugins](plugins/why)
+    [:octicons-arrow-right-24: Plugins](plugins/why.md)
 
 </div>
 
 <h1 style="text-align: center" markdown>
-See [:material-file-document-edit: The tutorial](jeeves-py){ .md-button } for details :smirk_cat:
+See [:material-file-document-edit: The tutorial](jeeves-py.md){ .md-button } for details :smirk_cat:
 </h1>
 
 
