@@ -13,7 +13,7 @@ hide:
     It will be installed as an optional dependency of `jeeves-shell[all]`.
 
 !!! info "Alternatives"
-    See [shell cobminators](../project/decisions/shell-combinators/) to check out other available tools.
+    See [shell cobminators](project/decisions/shell-combinators.md) to check out other available tools.
 
 {# fixme: rendering `shell-combinators` will render the table inline — not the link to the page. #}
 
