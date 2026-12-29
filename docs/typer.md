@@ -1,5 +1,6 @@
 ---
 title: Typer
+plain_typer: examples/plain-typer.py
 hello_with_typer: examples/hello-typer.py
 hide:
   - toc
@@ -15,18 +16,7 @@ Behind the scenes, Jeeves relies upon [Typer](https://typer.tiangolo.com).
 
 Every function in `jeeves.py` is converted into a Typer [command](https://typer.tiangolo.com/tutorial/commands/). Just as if you did:
 
-```python
-from typer import Typer
-
-app = Typer()
-
-@app.command()
-def hi(name: str):
-    """…"""
-
-if __name__ == '__main__':
-    app()
-```
+{{ code(page.meta.plain_typer, language='python', title='hi.py') }}
 
 * That's one way how Jeeves reduces the boilerplate;
 * The other way is to expose all those commands via the `j` shortcut.
