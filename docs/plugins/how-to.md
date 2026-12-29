@@ -5,7 +5,7 @@ plugin: examples/plugin.py
 
 # :fontawesome-solid-plug-circle-plus: Your new `jeeves-super-plugin`
 
-You need [uv](https://docs.astral.sh/uv/) & Python 3.11 or later.
+You need [:simple-uv: uv](https://docs.astral.sh/uv/) & [:simple-python: Python](https://www.python.org) 3.11 or later.
 
 ## Create a package
 
