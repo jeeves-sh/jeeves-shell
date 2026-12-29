@@ -24,4 +24,4 @@ hide:
 * **Subcommands:** support to easily compose subcommands like `git fetch`.
 * **Execution context:** allows to concisely pipe output for all commands in a group to the same stream, for example, without providing the same set of options to each command.
 
-Derived from [Shell in Python](https://lab.abilian.com/Tech/Python/Shell%20in%20Python/).
+Derived from [Shell in Python](https://lab.abilian.com/Tech/Python/Useful%20Libraries/Shell%20in%20Python/).

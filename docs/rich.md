@@ -14,7 +14,7 @@ hide:
 !!! success "Installation"
     It will be installed as a dependency of `jeeves-shell`.
 
-![Rich Logo](https://github.com/textualize/rich/raw/master/imgs/logo.svg)
+![Rich Logo](https://github.com/textualize/rich/raw/main/imgs/logo.svg)
 
 {# todo: Vendor Rich logo instead of hot linking it #}
 

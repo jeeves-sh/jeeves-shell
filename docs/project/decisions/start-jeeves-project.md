@@ -20,7 +20,7 @@ There are a few alternatives available, none of which I 100% like.
 | [scons](https://scons.org) | python | 2023-03-21 | `scons` | No way to define custom commands | | ✔️ | |
 | [basher](https://github.com/basherpm/basher) | bash | | | | | | |
 | [manage](https://github.com/python-manage/manage) | python | 2021-02-07 | `manage` | [Click](https://click.palletsprojects.com) | ❌ | ❌ | |
-| [jeeves](https://github.com/jeeves-sh/jeeves-shell) | python | 2023-05-19 | `j` | [typer](https://tiangolo.com/typer) | ✔️ | ❌ | |
+| [jeeves](https://github.com/jeeves-sh/jeeves-shell) | python | 2023-05-19 | `j` | [typer](https://typer.tiangolo.com) | ✔️ | ❌ | |
 
 ## Decision
 
