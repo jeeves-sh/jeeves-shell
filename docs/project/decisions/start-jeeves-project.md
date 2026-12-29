@@ -8,19 +8,19 @@ hide:
 
 ## Context
 
-There are a few alternatives available, none of which I 100% like. 
+There were a few alternatives available in May 2023, none of which I 100% liked.
 
 {# todo: describe google Fire as alternative #}
 
-| Project | Language | Last release | Command name | Engine for CLI commands | Plugin support | Dependencies system | Notes |
+| Project | Language | Last release | Command name | <abbr title="How you define commands and their arguments">Engine for CLI commands</abbr> | <abbr title="Install a package to add commands to a project">Plugin support</abbr> | <abbr title="A task can require that other tasks run first">Dependencies system</abbr> | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| GNU Make | make + bash | | `make` | | ❌ | ✔️ | |
-| [Paver](https://pythonhosted.org/Paver) | python | 2017-12-31 | `paver` | Own syntax with decorators | ❌ | ✔️ | Envelops setuptools and distutils, conflicting with Poetry. |
-| [invoke](https://www.pyinvoke.org) | python | 2023-05-16 | `invoke` | Own syntax with `@task` decorators | | ✔️ | Has tools to define CLI commands (without type hints support though) and calling commands. Subjectively — too much is stuffed into one single package. |
-| [scons](https://scons.org) | python | 2023-03-21 | `scons` | No way to define custom commands | | ✔️ | |
+| GNU Make | make + bash | | `make` | | :x:{ title="No plugins" } | :white_check_mark:{ title="Tasks can depend on other tasks" } | |
+| [Paver](https://pythonhosted.org/Paver) | python | 2017-12-31 | `paver` | Own syntax with decorators | :x:{ title="No plugins" } | :white_check_mark:{ title="Tasks can depend on other tasks" } | Envelops setuptools and distutils, conflicting with Poetry. |
+| [invoke](https://www.pyinvoke.org) | python | 2023-05-16 | `invoke` | Own syntax with `@task` decorators | | :white_check_mark:{ title="Tasks can depend on other tasks" } | Has tools to define CLI commands (without type hints support though) and calling commands. Subjectively — too much is stuffed into one single package. |
+| [scons](https://scons.org) | python | 2023-03-21 | `scons` | No way to define custom commands | | :white_check_mark:{ title="Tasks can depend on other tasks" } | |
 | [basher](https://github.com/basherpm/basher) | bash | | | | | | |
-| [manage](https://github.com/python-manage/manage) | python | 2021-02-07 | `manage` | [Click](https://click.palletsprojects.com) | ❌ | ❌ | |
-| [jeeves](https://github.com/jeeves-sh/jeeves-shell) | python | 2023-05-19 | `j` | [typer](https://typer.tiangolo.com) | ✔️ | ❌ | |
+| [manage](https://github.com/python-manage/manage) | python | 2021-02-07 | `manage` | [Click](https://click.palletsprojects.com) | :x:{ title="No plugins" } | :x:{ title="Commands cannot depend on other commands" } | |
+| [jeeves](https://github.com/jeeves-sh/jeeves-shell) | python | 2023-05-19 | `j` | [typer](https://typer.tiangolo.com) | :white_check_mark:{ title="Supports plugins" } | :x:{ title="Commands cannot depend on other commands" } | |
 
 ## Decision
 
