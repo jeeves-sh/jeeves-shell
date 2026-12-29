@@ -2,9 +2,10 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-import funcy
 from documented import Documented, DocumentedError
 from typer import Typer
+
+from jeeves_shell.root_options import split_log_level
 
 
 @dataclass
@@ -59,24 +60,7 @@ class UnsuitableRootApp(DocumentedError):
     app: Typer
 
 
-@dataclass
-class FormattedError(Documented):  # pragma: no cover
-    """**{self.exception_class}:** {self.message}"""
-
-    exception: Exception
-
-    @property
-    def exception_class(self) -> str:
-        """Class of the exception."""
-        return self.exception.__class__.__name__
-
-    @property
-    def message(self) -> str:
-        """Exception message."""
-        return str(self.exception)
-
-
-class TracebackAdvice(Documented):  # pragma: no cover
+class TracebackAdvice(Documented):
     """
     💡 To see Python traceback, use:
 
@@ -85,5 +69,6 @@ class TracebackAdvice(Documented):  # pragma: no cover
 
     @property
     def args(self) -> str:
-        """Format current CLI args."""
-        return ' '.join(funcy.rest(sys.argv))
+        """Format current CLI args without the log level."""
+        _log_level, arguments = split_log_level(sys.argv[1:])
+        return ' '.join(arguments)
