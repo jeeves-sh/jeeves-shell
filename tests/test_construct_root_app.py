@@ -3,8 +3,8 @@ from collections import defaultdict
 import pytest
 
 from jeeves_shell import Jeeves
-from jeeves_shell.discover import construct_root_app
 from jeeves_shell.errors import PluginConflict
+from jeeves_shell.plugins import construct_root_app
 
 
 def test_fallback():
