@@ -28,10 +28,6 @@ Or with pip:
 
     pip install 'jeeves-shell[all]'
 
-Or with poetry:
-
-    poetry add --group dev --extras=all jeeves-shell
-
 ## Example
 
 Create a file named `jeeves.py` in the root of your project.
