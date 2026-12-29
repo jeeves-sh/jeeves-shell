@@ -70,7 +70,7 @@ def code(  # noqa: WPS211
     title: str | None = None,
     annotations: list[str] | None = None,
     indent: int | None = None,
-):
+) -> str:
     code_content = (docs_dir / path).read_text()
 
     response = CODE_TEMPLATE.format(
@@ -94,7 +94,7 @@ def run_python_script(  # noqa: WPS210
     docs_dir: Path,
     annotations: list[str] | None = None,
     args: list[str] | None = None,
-):
+) -> str:
     if annotations is None:
         annotations = []
 
@@ -134,7 +134,7 @@ def j(  # noqa: WPS111, WPS210
     annotations: list[str] | None = None,
     args: list[str] | None = None,
     environment: dict[str, str] | None = None,
-):
+) -> str:
     environment = environment or {}
 
     environment = {
@@ -196,7 +196,7 @@ def j(  # noqa: WPS111, WPS210
     )
 
 
-def define_env(env: MacrosPlugin):
+def define_env(env: MacrosPlugin) -> None:
     """Hook function."""
     env.macro(
         functools.partial(

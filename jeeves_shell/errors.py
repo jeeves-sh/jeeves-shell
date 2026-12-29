@@ -66,12 +66,12 @@ class FormattedError(Documented):  # pragma: no cover
     exception: Exception
 
     @property
-    def exception_class(self):
+    def exception_class(self) -> str:
         """Class of the exception."""
         return self.exception.__class__.__name__
 
     @property
-    def message(self):
+    def message(self) -> str:
         """Exception message."""
         return str(self.exception)
 
@@ -84,6 +84,6 @@ class TracebackAdvice(Documented):  # pragma: no cover
     """
 
     @property
-    def args(self):
+    def args(self) -> str:
         """Format current CLI args."""
         return ' '.join(funcy.rest(sys.argv))
