@@ -20,6 +20,8 @@ hide:
     pip install 'jeeves-shell[all]'
     ```
 
+Run `j` in the active project environment, or write `uv run j`.
+
 <div class="grid" markdown>
 
 {{ code("examples/homepage.py", language='python', title='jeeves.py') }}
