@@ -5,7 +5,7 @@
 [![Python Version](https://img.shields.io/pypi/pyversions/jeeves-shell.svg)](https://pypi.org/project/jeeves-shell/)
 [![wemake-python-styleguide](https://img.shields.io/badge/style-wemake-000000.svg)](https://github.com/wemake-services/wemake-python-styleguide)
 
-![](docs/assets/cover.png)
+![A robot butler, the Jeeves mascot](https://raw.githubusercontent.com/jeeves-sh/jeeves-shell/master/docs/assets/cover.png)
 
 A Pythonic replacement for GNU Make, with re-usability and modularity added as a bonus.
 
