@@ -102,7 +102,7 @@ See [:material-file-document-edit: The tutorial](jeeves-py.md){ .md-button } for
 
     ---
 
-    [:heavy_plus_sign: Submit an issue!](https://github.com/jeeves-sh/jeeves-shell/issues/new)    
+    [:material-plus: Submit an issue!](https://github.com/jeeves-sh/jeeves-shell/issues/new)    
 
 
 -   :fontawesome-solid-ellipsis:{ .lg .middle } __Anything else?__
