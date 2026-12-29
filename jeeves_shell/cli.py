@@ -13,7 +13,7 @@ from jeeves_shell.jeeves import Jeeves, LogLevel
 logger = logging.getLogger('jeeves')
 
 
-def execute_app(typer_app: Jeeves):
+def execute_app(typer_app: Jeeves) -> None:
     if (
         not typer_app.registered_commands
         and not typer_app.registered_groups
@@ -24,7 +24,7 @@ def execute_app(typer_app: Jeeves):
     return typer_app()
 
 
-def print_unhandled_exception(err: Exception):  # pragma: no cover
+def print_unhandled_exception(err: Exception) -> None:  # pragma: no cover
     """Print unhandled exception as an error message."""
     console = Console()
 
