@@ -8,6 +8,23 @@ on:
   workflow_dispatch:
 
 jobs:
+  vale:
+    name: Vale
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v7
+    - uses: vale-cli/vale-action@v3.0.1
+      with:
+        version: '3.24.0'
+        # Keep in sync with `DOCUMENTATION_PATHS` in `jeeves.py`.
+        files: '["README.md", "docs"]'
+        # Errors fail the job, also outside the changed lines.
+        fail_level: error
+        filter_mode: nofilter
+
   build:
     runs-on: ubuntu-latest
     strategy:
