@@ -25,7 +25,7 @@ COVERAGE_FLAGS = (
 )
 
 
-def lint():
+def lint() -> None:
     """Lint project code, check types, dependencies and the lock file."""
     sh.ruff.check(*LINTED_PATHS, _fg=True)
     sh.flake8(*LINTED_PATHS, _fg=True)
@@ -36,7 +36,7 @@ def lint():
 
 def test(
     paths: Annotated[list[Path] | None, typer.Argument()] = None,
-):
+) -> None:
     """Run unit tests; measure coverage unless paths are given."""
     if paths:
         sh.pytest(*PYTEST_FLAGS, '-vv', *paths, _fg=True)
@@ -44,17 +44,17 @@ def test(
         sh.pytest(*PYTEST_FLAGS, *COVERAGE_FLAGS, 'tests', _fg=True)
 
 
-def deploy_to_github_pages():
+def deploy_to_github_pages() -> None:
     """Build the docs & deploy → gh-pages branch."""
     sh.mkdocs('gh-deploy', '--force', '--clean', '--verbose')
 
 
-def serve():
+def serve() -> None:
     """Serve documentation locally."""
     sh.mkdocs.serve('-a', 'localhost:8971', _fg=True)
 
 
-def cover_image():
+def cover_image() -> None:
     """Generate cover image for the front page."""
     assets = Path(__file__).parent / 'docs/assets'
     sh.convert(
