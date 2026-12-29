@@ -29,7 +29,8 @@ def print_unhandled_exception(err: Exception):  # pragma: no cover
     console = Console()
 
     try:
-        console.print(Panel(err, style='red'))  # type: ignore
+        # Exceptions with `__rich__`, like `DocumentedError`, render themselves.
+        console.print(Panel(err, style='red'))  # ty: ignore[invalid-argument-type]
     except NotRenderableError:
         console.print(Panel(FormattedError(exception=err), style='red'))
 
