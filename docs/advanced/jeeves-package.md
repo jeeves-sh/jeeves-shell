@@ -17,15 +17,15 @@ Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` 
 * That helps to structure code better if you have multiple commands,
 * You no longer need to make sub-commands hidden.
 
-=== "jeeves/__init__.py"
+=== "`jeeves/__init__.py`"
 
     {{ code(page.meta.init, language='python', indent=4, title='jeeves/__init__.py') }}
 
-=== "jeeves/test.py"
+=== "`jeeves/test.py`"
 
     {{ code(page.meta.test, language='python', indent=4, title="jeeves/test.py") }}
 
-=== "jeeves/lint.py"
+=== "`jeeves/lint.py`"
 
     {{ code(page.meta.lint, language='python', indent=4, title="jeeves/lint.py") }}
 
