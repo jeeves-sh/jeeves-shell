@@ -1,3 +1,4 @@
+import os
 from argparse import REMAINDER, ArgumentParser
 
 
@@ -13,3 +14,19 @@ def split_log_level(arguments: list[str]) -> tuple[str | None, list[str]]:
 
     options, unknown_options = parser.parse_known_args(arguments)
     return options.log_level, [*unknown_options, *options.command]
+
+
+def is_command_expected(arguments: list[str]) -> bool:
+    """Check whether the user wants to run a command."""
+    # The shell sets this variable when it asks `j` for Tab completions.
+    if os.environ.get('_J_COMPLETE'):
+        return False
+
+    match split_log_level(arguments):
+        case _, ['--', *_]:
+            return True
+        case _, [argument, *_]:
+            # Root options, like `--help`, need no command.
+            return not argument.startswith('-')
+        case _:
+            return True

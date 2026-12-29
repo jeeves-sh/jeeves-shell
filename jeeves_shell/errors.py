@@ -1,3 +1,4 @@
+import os
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -11,16 +12,24 @@ from jeeves_shell.root_options import split_log_level
 @dataclass
 class NoCommandsFound(DocumentedError):
     """
-    No Jeeves commands found, and there is nothing to show.
+    **No Jeeves commands found** in `{self.directory}`.
 
-    To get some commands,
-        - either create a `jeeves.py` file in current directory,
-        - or install a Jeeves plugin.
+    To get some commands, do one of these:
 
-    Current directory: {self.directory}
+    * {self.directory_advice},
+    * add a function to a `jeeves.py` file in this directory,
+    * install a Jeeves plugin.
     """
 
     directory: Path
+
+    @property
+    def directory_advice(self) -> str:
+        """Explain how to choose another directory."""
+        if os.environ.get('JEEVES_ROOT'):
+            return 'change `JEEVES_ROOT`, which selects this directory'
+
+        return 'go to a directory that has a `jeeves.py` file'
 
 
 @dataclass

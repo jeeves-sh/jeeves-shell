@@ -7,14 +7,6 @@ from typer import Typer
 from jeeves_shell.discover import retrieve_commands_from_jeeves_file
 
 
-def test_missing_file(jeeves_files: Path, random_string: str) -> None:
-    with environment_from_jeeves_file(jeeves_files / 'empty.py') as directory:
-        names_and_commands = list(
-            retrieve_commands_from_jeeves_file(directory=directory),
-        )
-        assert not list(names_and_commands)
-
-
 def test_empty(jeeves_files: Path) -> None:
     with environment_from_jeeves_file(jeeves_files / 'empty.py') as directory:
         names_and_commands = list(retrieve_commands_from_jeeves_file(directory))
