@@ -28,6 +28,8 @@ Or with pip:
 
     pip install 'jeeves-shell[all]'
 
+Run `j` in the active project environment, or write `uv run j`.
+
 ## Example
 
 Create a file named `jeeves.py` in the root of your project.
