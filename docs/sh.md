@@ -7,13 +7,13 @@ hide:
 
 # :material-bash: Shell Commands with `sh`
 
-`make` is an orchestrator — it doesn't do much work itself, it calls other commands which do the work. That's what we recommend doing with `jeeves` as well. Among numerous ways to call other programs from Python we recommend a library named, quite concisely, `sh`: [:fontawesome-brands-github: `amoffat/sh`](https://github.com/amoffat/sh).
+`make` is an orchestrator: it calls other commands, which do the work. We recommend using `jeeves` the same way. To call other programs from Python, we recommend a library named, quite concisely, `sh`: [:fontawesome-brands-github: `amoffat/sh`](https://github.com/amoffat/sh).
 
 !!! info "Installation"
     `sh` is an optional dependency. Install it with `jeeves-shell[all]`. It works on Linux & macOS, but not on Windows.
 
 !!! info "Alternatives"
-    See [shell combinators](project/decisions/shell-combinators.md) to check out other available tools.
+    See [how `sh` compares to similar libraries](project/decisions/shell-combinators.md).
 
 {# fixme: rendering `shell-combinators` will render the table inline — not the link to the page. #}
 
@@ -27,4 +27,4 @@ Shall we execute it?
 
 {{ j(page.meta.sample, args=['list-pytest-plugins']) }}
 
-`sh` lets you call shell commands with concise & readable Python syntax. See [:material-book-open-variant: the package docs](https://sh.readthedocs.io/en/latest/) for more detail.
+See [:material-book-open-variant: the `sh` documentation](https://sh.readthedocs.io/en/latest/) for more detail.
