@@ -21,6 +21,13 @@ markdown_extensions:
 # Its data is in the front matter; no plugin renders it.
 exclude_docs: project/roadmap.md
 
+# `mkdocs build --strict` in CI turns these warnings into errors.
+validation:
+  links:
+    absolute_links: warn
+    anchors: warn
+    unrecognized_links: warn
+
 plugins:
   - search
   - awesome-pages
