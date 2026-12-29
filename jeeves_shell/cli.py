@@ -7,7 +7,7 @@ from rich.errors import NotRenderableError
 from rich.panel import Panel
 
 from jeeves_shell.discover import construct_app
-from jeeves_shell.errors import NoCommandsFound, TracebackAdvice, FormattedError
+from jeeves_shell.errors import FormattedError, NoCommandsFound, TracebackAdvice
 from jeeves_shell.jeeves import Jeeves, LogLevel
 
 logger = logging.getLogger('jeeves')

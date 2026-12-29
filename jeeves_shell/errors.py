@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import funcy
-from documented import DocumentedError, Documented
+from documented import Documented, DocumentedError
 from typer import Typer
 
 
@@ -61,7 +61,7 @@ class UnsuitableRootApp(DocumentedError):   # type: ignore
 
 @dataclass
 class FormattedError(Documented):    # type: ignore  # pragma: no cover
-    """**{self.exception_class}:** {self.message}"""  # noqa: D400
+    """**{self.exception_class}:** {self.message}"""
 
     exception: Exception
 
@@ -81,7 +81,7 @@ class TracebackAdvice(Documented):  # pragma: no cover
     💡 To see Python traceback, use:
 
     `j --log-level info {self.args}`
-    """  # noqa: D400
+    """
 
     @property
     def args(self):
