@@ -7,7 +7,7 @@ import textwrap
 from pathlib import Path
 
 from mkdocs_macros.plugin import MacrosPlugin
-from sh import ErrorReturnCode, bash, python
+from sh import ErrorReturnCode, python
 from sh import j as jeeves
 
 STDERR_TEMPLATE = """
@@ -42,12 +42,6 @@ JEEVES_TEMPLATE = """
 {stderr}
 """
 
-
-TERMINAL_TEMPLATE = """
-``` title="↦ {title}"
-{output}
-```
-"""
 
 CODE_TEMPLATE = """
 ```{language} title="{title}"
@@ -173,7 +167,7 @@ def j(  # noqa: WPS111, WPS210
         try:
             response = jeeves(
                 *args,
-                _cwd=directory,
+                _cwd=str(directory),
                 _env=environment,
                 _tty_out=False,
             )
@@ -202,27 +196,6 @@ def j(  # noqa: WPS111, WPS210
     )
 
 
-def terminal(
-    command: str,
-    title: str | None = None,
-    environment: dict[str, str] | None = None,
-    cwd: str | None = None,
-):
-    execute = bash['-c'].with_env(
-        **(environment or {}),
-    )
-
-    if cwd:
-        execute = execute.with_cwd(cwd)
-
-    output = execute(command)
-
-    return TERMINAL_TEMPLATE.format(
-        output=output,
-        title=title or command,
-    )
-
-
 def define_env(env: MacrosPlugin):
     """Hook function."""
     env.macro(
@@ -248,5 +221,3 @@ def define_env(env: MacrosPlugin):
         ),
         name='code',
     )
-
-    env.macro(terminal)
