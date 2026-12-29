@@ -12,7 +12,7 @@ hide:
 
     You have multiple projects/repositories, and you have very similar or identical deployment, testing, and linting rules.
 
-=== ":person_curly_hair: For an individual"
+=== ":material-account: For an individual"
 
     You have multiple open source repositories, and you would like to maintain the same standards for each and avoid tedious and repeated setup tasks for them.
 
@@ -24,10 +24,10 @@ To write your own, see [Your new `jeeves-super-plugin`](how-to.md).
 
 ## Plugin example: `jeeves-yeti-pyproject`
 
-This is a custom plugin created to manage my own open source projects.
+[:fontawesome-brands-github: `anatoly-scherbakov/jeeves-yeti-pyproject`](https://github.com/anatoly-scherbakov/jeeves-yeti-pyproject) is a custom plugin created to manage my own open source projects.
 
-* It brings `pytest` and a few plugins for it as dependencies; `j test` command tests Python code exactly as I like it to be tested
-* It also has a number of linters and `flake8` plugins, `j lint` uses a shared configuration for those
+* It brings [:simple-pytest: `pytest`](https://docs.pytest.org) and a few plugins for it as dependencies; `j test` command tests Python code exactly as I like it to be tested
+* It also has a number of linters and [`flake8`](https://flake8.pycqa.org) plugins, `j lint` uses a shared configuration for those
 * I no longer have to install all those dev dependencies for every new project and to copy-paste their configuration files
 * If one plugin conflicts with another, I resolve the issue only once and then just update the plugin in all my projects
 
