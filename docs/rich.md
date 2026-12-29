@@ -7,9 +7,9 @@ hide:
 
 {# todo: Document alternatives to rich such as colorama, maybe reuse my old table from yeti.sh #}
 
-# :rainbow: Pretty output with `rich`
+# :material-looks: Pretty output with `rich`
 
-[:material-github: textualize/rich](https://github.com/textualize/rich) is a modern library for formatting shell output that we recommend using with `jeeves`.
+[:fontawesome-brands-github: `textualize/rich`](https://github.com/textualize/rich) is a modern library for formatting shell output that we recommend using with `jeeves`.
 
 !!! success "Installation"
     It will be installed as a dependency of `jeeves-shell`.
