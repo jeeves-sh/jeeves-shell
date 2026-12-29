@@ -20,7 +20,11 @@ Jeeves transforms your shell experience by enabling you to create custom Python-
 
 ## Quick Start
 
-Install with pip:
+Install with uv:
+
+    uv add --dev 'jeeves-shell[all]'
+
+Or with pip:
 
     pip install 'jeeves-shell[all]'
 
