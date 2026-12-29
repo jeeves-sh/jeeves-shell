@@ -8,7 +8,7 @@ from typer import Typer
 
 
 @dataclass
-class NoCommandsFound(DocumentedError):   # type: ignore
+class NoCommandsFound(DocumentedError):
     """
     No Jeeves commands found, and there is nothing to show.
 
@@ -23,7 +23,7 @@ class NoCommandsFound(DocumentedError):   # type: ignore
 
 
 @dataclass
-class PluginConflict(DocumentedError):   # type: ignore
+class PluginConflict(DocumentedError):
     """
     Conflicting plugins detected.
 
@@ -46,7 +46,7 @@ class PluginConflict(DocumentedError):   # type: ignore
 
 
 @dataclass
-class UnsuitableRootApp(DocumentedError):   # type: ignore
+class UnsuitableRootApp(DocumentedError):
     """
     Typer app wants to be used as root Jeeves app but it has a callback.
 
@@ -60,7 +60,7 @@ class UnsuitableRootApp(DocumentedError):   # type: ignore
 
 
 @dataclass
-class FormattedError(Documented):    # type: ignore  # pragma: no cover
+class FormattedError(Documented):  # pragma: no cover
     """**{self.exception_class}:** {self.message}"""
 
     exception: Exception
