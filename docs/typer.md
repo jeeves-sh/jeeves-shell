@@ -39,4 +39,4 @@ Nonetheless, you still **can** use most Typer features, such as:
 
 ## Example: Typer Validation
 
-{{ j(page.meta.hello_with_typer, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['hi', '--style', 'de']) }}
+{{ j(page.meta.hello_with_typer, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['hi', '--style', 'de'], expected_error="Invalid value for '--style'") }}

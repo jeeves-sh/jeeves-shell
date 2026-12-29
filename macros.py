@@ -7,8 +7,11 @@ import textwrap
 from pathlib import Path
 
 from mkdocs_macros.plugin import MacrosPlugin
-from sh import ErrorReturnCode, python
 from sh import j as jeeves
+from sh import python
+
+USAGE_ERROR = 2
+MAXIMUM_EXIT_CODE = 255
 
 STDERR_TEMPLATE = """
 !!! danger "Error"
@@ -125,16 +128,57 @@ def formatted_stderr(stderr: str | None) -> str:
     if not stderr:
         return ''
 
-    return STDERR_TEMPLATE.format(stderr=stderr)
+    return STDERR_TEMPLATE.format(stderr=textwrap.indent(stderr, prefix='    '))
 
 
-def j(  # noqa: WPS111, WPS210
+def _run_jeeves(
+    args: list[str],
+    directory: Path,
+    environment: dict[str, str],
+    expected_error: str | None,
+) -> tuple[str, str]:
+    """Return stdout and stderr. Raise an exception on an unexpected result."""
+    process = jeeves(
+        *args,
+        _cwd=str(directory),
+        _env=environment,
+        _tty_out=False,
+        _ok_code=list(range(MAXIMUM_EXIT_CODE + 1)),
+        _return_cmd=True,
+    )
+    stdout, stderr = process.stdout.decode(), process.stderr.decode()
+
+    if expected_error:
+        is_expected = process.exit_code and expected_error in stderr
+        stdout = stdout or '(stdout is empty)'
+    elif process.exit_code == USAGE_ERROR:
+        # Typer exits with this code after it shows help for a missing command.
+        is_expected = 'Usage: ' in stdout and not stderr
+    else:
+        is_expected = not process.exit_code
+
+    if not is_expected:
+        raise ValueError(
+            f'`j` with arguments {args} exited with {process.exit_code}.\n'
+            + f'Expected error: {expected_error}\n{stdout}\n{stderr}',
+        )
+
+    return stdout, stderr if expected_error else ''
+
+
+def j(  # noqa: WPS111, WPS210, WPS211
     path: str | None,
     docs_dir: Path,
     annotations: list[str] | None = None,
     args: list[str] | None = None,
     environment: dict[str, str] | None = None,
+    expected_error: str | None = None,
 ) -> str:
+    """
+    Run `j` on an example. Fail the build on an unexpected result.
+
+    If the example must fail, `expected_error` is a part of its error message.
+    """
     environment = environment or {}
 
     environment = {
@@ -164,22 +208,12 @@ def j(  # noqa: WPS111, WPS210
                     directory / 'jeeves',
                 )
 
-        try:
-            response = jeeves(
-                *args,
-                _cwd=str(directory),
-                _env=environment,
-                _tty_out=False,
-            )
-        except ErrorReturnCode as err:
-            stdout = err.stdout.decode() or '(stdout is empty)'
-            stderr = textwrap.indent(
-                err.stderr.decode(),
-                prefix='    ',
-            )
-        else:
-            stdout = response
-            stderr = None
+        stdout, stderr = _run_jeeves(
+            args,
+            directory=directory,
+            environment=environment,
+            expected_error=expected_error,
+        )
 
     cmd = 'j'
     if args:
