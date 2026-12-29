@@ -25,13 +25,6 @@ MYPY_FLAGS = (
     '--warn-unreachable',
 )
 
-FLAKE8_FLAGS = (
-    '--format=wemake',
-    '--show-source',
-    '--select=WPS',
-    '--ignore=DAR,WPS354,WPS332,WPS237',
-)
-
 PYTEST_FLAGS = (
     '--strict-markers',
     '--strict-config',
@@ -65,7 +58,7 @@ def lint():
     """Lint changed files, check types, dependencies and the lock file."""
     if changed_files := _changed_python_files():
         sh.ruff.check(*changed_files, _fg=True)
-        sh.flake8(*FLAKE8_FLAGS, *changed_files, _fg=True)
+        sh.flake8(*changed_files, _fg=True)
 
     sh.mypy(PACKAGE, *MYPY_FLAGS, _fg=True)
     sh.uv.lock('--check', _fg=True)
