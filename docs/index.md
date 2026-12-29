@@ -20,12 +20,6 @@ hide:
     pip install 'jeeves-shell[all]'
     ```
 
-=== "poetry"
-
-    ```bash
-    poetry add --group dev --extras=all jeeves-shell
-    ```
-
 <div class="grid" markdown>
 
 {{ code("examples/homepage.py", language='python', title='jeeves.py') }}

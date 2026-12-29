@@ -27,10 +27,6 @@ This is a custom plugin created to manage my own open source projects.
 * It brings `pytest` and a few plugins for it as dependencies; `j test` command tests Python code exactly as I like it to be tested
 * It also has a number of linters and `flake8` plugins, `j lint` uses a shared configuration for those
 * I no longer have to install all those dev dependencies for every new project and to copy-paste their configuration files
-* If one plugin conflicts with another, I resolve the issue only once and then just `poetry update` all my projects
+* If one plugin conflicts with another, I resolve the issue only once and then just update the plugin in all my projects
 
-```shell
-poetry add --group dev jeeves-yeti-pyproject
-```
-
-See [its documentation](https://github.com/anatoly-scherbakov/jeeves-yeti-pyproject#commands) for the list of commands.
+See [its documentation](https://github.com/anatoly-scherbakov/jeeves-yeti-pyproject#commands) for installation & the list of commands.
