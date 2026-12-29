@@ -10,7 +10,7 @@ test: advanced/examples/package/test.py
 lint: advanced/examples/package/lint.py
 ---
 
-# :package: `jeeves` package instead of :simple-python: `jeeves.py` file
+# :material-package-variant: `jeeves` package instead of :simple-python: `jeeves.py` file
 
 Instead of [`jeeves.py`](../jeeves-py.md) file, a Python package named `jeeves` can also be used.
 
