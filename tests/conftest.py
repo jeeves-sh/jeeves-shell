@@ -7,11 +7,8 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def wipe_jeeves_module_from_cache():
-    try:
-        return sys.modules.__delitem__('jeeves')   # noqa: WPS609
-    except KeyError:
-        return False
+def wipe_jeeves_module_from_cache() -> None:
+    sys.modules.pop('jeeves', None)
 
 
 @pytest.fixture(scope='session')
