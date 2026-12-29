@@ -9,11 +9,14 @@ hide:
 
 {# todo: draw a picture where Makefile is crossed away and jeeves.py is shown instead #}
 
-While :simple-gnu: GNU Make goals are specified in a file named `Makefile`, Jeeves looks for commands in a file named `jeeves.py` in current directory.
+While :simple-gnu: GNU Make goals are specified in a file named `Makefile`, Jeeves looks for commands in a file named `jeeves.py` in the current directory.
+
+* A [`jeeves` package](advanced/jeeves-package.md) can replace the file,
+* [`JEEVES_ROOT`](reference/environment-variables/JEEVES_ROOT.md) can select another directory.
 
 ## Commands
 
-Every Python function in `jeeves.py` is converted into a command.
+Every Python function in `jeeves.py` is converted into a command, unless its name starts with [an underscore](_hidden.md) or an uppercase letter. Functions that you import into `jeeves.py` become commands too. Use a [`jeeves` package](advanced/jeeves-package.md) to keep them out.
 
 * Docstrings are used as command documentation,
 * Command arguments are configured by arguments of respective functions (and their type hints!)
