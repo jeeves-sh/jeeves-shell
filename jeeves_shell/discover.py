@@ -75,7 +75,7 @@ def _augment_app_with_jeeves_file(
 def _configure_callback(app: Jeeves) -> Jeeves:
     def _root_app_callback(   # noqa: WPS430
         log_level: LogLevelOption = LogLevel.ERROR,
-    ):   # pragma: nocover
+    ) -> None:   # pragma: nocover
         app.log_level = log_level
         logging.basicConfig(
             level={
