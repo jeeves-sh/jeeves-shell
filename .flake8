@@ -1,0 +1,16 @@
+[flake8]
+select = WPS
+exclude = .git, .venv, .claude, .worktrees, __pycache__
+
+# WPS332: the project uses the walrus operator.
+ignore = WPS332
+
+format = wemake
+show-source = true
+
+# `__all__` declares what a package exports.
+allowed-module-metadata = __all__
+
+per-file-ignores =
+    # WPS412: this file defines the public API of the package.
+    jeeves_shell/__init__.py: WPS412
