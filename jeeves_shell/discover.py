@@ -27,7 +27,7 @@ def _import_jeeves_module(directory: Path) -> types.ModuleType | None:
     try:
         return import_by_path(path=directory)
 
-    except ImportError as err:    # pragma: nocover
+    except ImportError as err:
         # We could not import something.
         if err.name == 'jeeves':
             # We couldn't import jeeves module. We can skip that.
@@ -47,7 +47,7 @@ def retrieve_commands_from_jeeves_file(
         return
 
     jeeves_module = _import_jeeves_module(directory)
-    if jeeves_module is None:    # pragma: nocover
+    if jeeves_module is None:
         return
 
     for name, command in vars(jeeves_module).items():  # noqa: WPS421
@@ -92,14 +92,13 @@ def _configure_callback(app: Jeeves) -> Jeeves:
     return app
 
 
-def construct_app(current_directory: Path | None = None) -> Jeeves:
-    """Discover plugins and construct a Typer app."""
-    if current_directory is None:       # pragma: no cover
-        if directory_from_environment := os.environ.get('JEEVES_ROOT'):
-            current_directory = Path(directory_from_environment)
-        else:
-            current_directory = Path.cwd()
+def root_directory() -> Path:
+    """Directory where Jeeves looks for `jeeves.py`."""
+    return Path(os.environ.get('JEEVES_ROOT', '')).absolute()
 
+
+def construct_app() -> Jeeves:
+    """Discover plugins and construct a Typer app."""
     app = construct_app_from_plugins()
     app = _configure_callback(app)
-    return _augment_app_with_jeeves_file(app=app, path=current_directory)
+    return _augment_app_with_jeeves_file(app=app, path=root_directory())
