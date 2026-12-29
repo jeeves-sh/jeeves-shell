@@ -101,7 +101,6 @@ def _run_jeeves(
 
     if expected_error:
         is_expected = process.exit_code and expected_error in stderr
-        stdout = stdout or '(stdout is empty)'
     elif process.exit_code == USAGE_ERROR:
         # Typer exits with this code after it shows help for a missing command.
         is_expected = 'Usage: ' in stdout and not stderr
