@@ -1,4 +1,5 @@
 from enum import Enum
+from typing import Annotated
 
 import typer
 
@@ -11,15 +12,17 @@ class GreetingStyle(Enum):
 
 
 def hi(
-    name: str = typer.Argument(
-        ...,
-        help='Name of the one we would like to greet.',
-        envvar='NAME_TO_GREET',
-    ),
-    style: GreetingStyle = typer.Option(
-        GreetingStyle.ENGLISH,
-        help='Style of the greeting.',
-    ),
+    name: Annotated[
+        str,
+        typer.Argument(
+            help='Name of the one we would like to greet.',
+            envvar='NAME_TO_GREET',
+        ),
+    ],
+    style: Annotated[
+        GreetingStyle,
+        typer.Option(help='Style of the greeting.'),
+    ] = GreetingStyle.ENGLISH,
 ):
     """Greet the user."""
     greeting = {
