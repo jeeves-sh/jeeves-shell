@@ -8,6 +8,12 @@ hide:
 
 # :material-bow-tie: Welcome to Jeeves!
 
+=== "uv"
+
+    ```bash
+    uv add --dev 'jeeves-shell[all]'
+    ```
+
 === "pip"
 
     ```bash
