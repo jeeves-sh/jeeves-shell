@@ -67,6 +67,17 @@ dev = [
 module-root = ""
 
 
+[tool.ruff.lint]
+extend-select = [
+  # Type annotations: ty misses errors in functions without them.
+  "ANN001",
+  "ANN002",
+  "ANN003",
+  "ANN201",
+  "ANN202",
+]
+
+
 [tool.ty.environment]
 python-version = "3.11"
 
