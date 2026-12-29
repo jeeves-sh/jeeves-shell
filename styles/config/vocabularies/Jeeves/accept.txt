@@ -1,0 +1,17 @@
+[Cc]odecov
+[Cc]ombinators?
+Cyberdyne
+dev
+distutils
+docstrings?
+[Jj]eeves
+kwargs
+Paver
+Pythonic
+reusability
+scons
+setuptools
+[Ss]ubcommands?
+tracebacks?
+[Tt]yper
+uv
