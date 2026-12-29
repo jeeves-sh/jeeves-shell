@@ -1,27 +1,34 @@
 import logging
 import sys
-from pathlib import Path
 
 from rich.console import Console
 from rich.errors import NotRenderableError
 from rich.panel import Panel
 from rich.text import Text
+from typer import Context
+from typer.main import get_group
 
-from jeeves_shell.discover import construct_app
+from jeeves_shell.discover import construct_app, root_directory
 from jeeves_shell.errors import NoCommandsFound, TracebackAdvice
 from jeeves_shell.jeeves import Jeeves, LogLevel
-from jeeves_shell.root_options import split_log_level
+from jeeves_shell.root_options import is_command_expected, split_log_level
 
 logger = logging.getLogger('jeeves')
 
 
+def _has_commands(typer_app: Jeeves) -> bool:
+    if typer_app.registered_commands or typer_app.registered_groups:
+        return True
+
+    # A `__root__` plugin can use a custom group class that adds commands.
+    group = get_group(typer_app)
+    return bool(group.list_commands(Context(group)))
+
+
 def execute_app(typer_app: Jeeves) -> None:
-    if (
-        not typer_app.registered_commands
-        and not typer_app.registered_groups
-        and typer_app.registered_callback is None
-    ):
-        raise NoCommandsFound(directory=Path.cwd())
+    """Run the app, unless it needs a command and has none."""
+    if is_command_expected(sys.argv[1:]) and not _has_commands(typer_app):
+        raise NoCommandsFound(directory=root_directory())
 
     return typer_app()
 
@@ -57,6 +64,10 @@ def app() -> None:    # pragma: no cover
     typer_app = _construct_app_or_exit()
     try:
         return execute_app(typer_app)
+
+    except NoCommandsFound as err:
+        Console(stderr=True).print(Panel(err, style='red'))
+        sys.exit(1)
 
     except Exception as err:
         if typer_app.log_level == LogLevel.ERROR:
