@@ -39,4 +39,6 @@ Nonetheless, you still **can** use most Typer features, such as:
 
 ## Example: Typer Validation
 
+`GreetingStyle` has no `de` style, so Typer rejects it:
+
 {{ j(page.meta.hello_with_typer, environment={'JEEVES_DISABLE_PLUGINS': 'true'}, args=['hi', '--style', 'de'], expected_error="Invalid value for '--style'") }}
